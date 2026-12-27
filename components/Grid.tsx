@@ -1,25 +1,20 @@
-import React, { useMemo } from "react";
-import { PortfolioContent } from "@/lib/content";
+"use client";
+
+import React from "react";
+import type { PortfolioContent } from "@/data";
 import { BentoGrid, BentoGridItem } from "./ui/BentoGrid";
 
 const Grid = ({ items }: { items: PortfolioContent["gridItems"] }) => {
-  // Memoize the grid items to prevent unnecessary prop drilling on every render
-  const memoizedGridItems = useMemo(() => items, [items]);
-
-  // Memoize the BentoGrid className to prevent string recreation
-  const bentoGridClassName = useMemo(() => "w-full md:py-20 py-8", []);
-
   return (
-    <section id="about">
-      <BentoGrid className={bentoGridClassName}>
-        {memoizedGridItems.map((item, i) => (
+    <section id="about" aria-label="About">
+      <h2 className="sr-only">About me</h2>
+      <BentoGrid className="w-full md:py-20 py-8">
+        {items.map((item) => (
           <BentoGridItem
-            key={i}
+            key={item.id}
             id={item.id}
             title={item.title}
             description={item.description}
-            // remove icon prop
-            // remove original classname condition
             className={item.className}
             img={item.img}
             imgClassName={item.imgClassName}

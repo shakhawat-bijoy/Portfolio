@@ -1,69 +1,66 @@
-import React, { useMemo } from "react";
+"use client";
+
+import React from "react";
 import { FaLocationArrow } from "react-icons/fa6";
 import MagicButton from "./MagicButton";
 import { Spotlight } from "./ui/Spotlight";
 import { TextGenerateEffect } from "./ui/TextGenerateEffect";
-import { PortfolioContent } from "@/lib/content";
+import type { PortfolioContent } from "@/data";
+
+const SPOTLIGHT_CONFIGS = [
+  {
+    className: "-top-40 -left-10 md:-left-32 md:-top-20 h-screen",
+    fill: "#FFD9A0",
+  },
+  {
+    className: "h-[80vh] w-[50vw] top-10 left-full",
+    fill: "#FF7A1A",
+  },
+  {
+    className: "left-80 top-28 h-[80vh] w-[50vw]",
+    fill: "#C81E1E",
+  },
+];
+
+/** Only allow https or site-relative resume URLs. */
+const safeResumeUrl = (url: string): string | null => {
+  const trimmed = url?.trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return trimmed;
+  try {
+    return new URL(trimmed).protocol === "https:" ? trimmed : null;
+  } catch {
+    return null;
+  }
+};
+
+const linkFocusClassName =
+  "rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple focus-visible:ring-offset-2 focus-visible:ring-offset-black-100";
 
 const Hero = ({ hero }: { hero: PortfolioContent["hero"] }) => {
-  // Memoize the spotlight configurations to prevent recreation on every render
-  const spotlightConfigs = useMemo(() => [
-    {
-      className: "-top-40 -left-10 md:-left-32 md:-top-20 h-screen",
-      fill: "white"
-    },
-    {
-      className: "h-[80vh] w-[50vw] top-10 left-full",
-      fill: "purple"
-    },
-    {
-      className: "left-80 top-28 h-[80vh] w-[50vw]",
-      fill: "blue"
-    }
-  ], []);
-
-  // Memoize the grid background classes to prevent string recreation
-  const gridBackgroundClass = useMemo(() =>
-    "h-screen w-full dark:bg-black-100 bg-white dark:bg-grid-white/[0.03] bg-grid-black-100/[0.2] absolute top-0 left-0 flex items-center justify-center",
-    []
-  );
-
-  const radialGradientClass = useMemo(() =>
-    "absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black-100 bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]",
-    []
-  );
-
-  // Memoize the hero text to prevent string recreation
-  const heroText = hero.title;
-  const subText = hero.subtitle;
-
-  // Memoize the download link attributes
-  const resumeDownload = useMemo(() => ({
-    href: hero.resumeUrl,
-    download: "Shakhawat-Bijoy.pdf"
-  }), []);
+  const resumeUrl = safeResumeUrl(hero.resumeUrl);
+  const isExternalResume = resumeUrl?.startsWith("https://") ?? false;
 
   return (
     <div className="md:pb-20 pb-0 md:pt-36 pt-28" id="home">
-      {/**
-       *  UI: Spotlights
-       */}
-      <div>
-        {spotlightConfigs.map((config, index) => (
+      {/** UI: Spotlights */}
+      <div aria-hidden="true">
+        {SPOTLIGHT_CONFIGS.map((config) => (
           <Spotlight
-            key={index}
+            key={config.className}
             className={config.className}
             fill={config.fill}
           />
         ))}
       </div>
 
-      {/**
-       *  UI: grid
-       */}
-      <div className={gridBackgroundClass}>
+      {/** UI: grid */}
+      <div
+        aria-hidden="true"
+        className="h-screen w-full dark:bg-grid-white/[0.03] bg-grid-black-100/[0.2] absolute top-0 left-0 flex items-center justify-center"
+      >
         {/* Radial gradient for the container to give a faded look */}
-        <div className={radialGradientClass} />
+        <div className="absolute pointer-events-none inset-0 flex items-center justify-center [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
       </div>
 
       <div className="flex justify-center relative my-20 z-10">
@@ -73,34 +70,41 @@ const Hero = ({ hero }: { hero: PortfolioContent["hero"] }) => {
           </p>
 
           <TextGenerateEffect
-            words={heroText}
+            heading
+            words={hero.title}
             className="text-center text-[40px] md:text-5xl lg:text-6xl"
           />
 
           <p className="text-center md:tracking-wider mb-4 text-sm md:text-lg lg:text-2xl">
-            {subText}
+            {hero.subtitle}
           </p>
 
           <div className="flex justify-between items-center gap-5">
-            <a href="#about">
+            <a href="#about" className={linkFocusClassName}>
               <MagicButton
+                asSpan
                 title="Show my work"
-                icon={<FaLocationArrow />}
+                icon={<FaLocationArrow aria-hidden="true" />}
                 position="right"
               />
             </a>
 
-            {/* Correct link to download the PDF */}
-            <a
-              href={resumeDownload.href}
-              download={resumeDownload.download}
-            >
-              <MagicButton
-                title="Hire Me"
-                icon={<FaLocationArrow />}
-                position="right"
-              />
-            </a>
+            {resumeUrl && (
+              <a
+                href={resumeUrl}
+                download={isExternalResume ? undefined : "Shakhawat-Bijoy.pdf"}
+                target={isExternalResume ? "_blank" : undefined}
+                rel={isExternalResume ? "noopener noreferrer" : undefined}
+                className={linkFocusClassName}
+              >
+                <MagicButton
+                  asSpan
+                  title="Hire Me"
+                  icon={<FaLocationArrow aria-hidden="true" />}
+                  position="right"
+                />
+              </a>
+            )}
           </div>
         </div>
       </div>

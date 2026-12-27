@@ -55,7 +55,7 @@ export function Button({
         <MovingBorder duration={duration} rx="30%" ry="30%">
           <div
             className={cn(
-              "h-20 w-20 opacity-80 bg-[radial-gradient(#CBACF9_40%,transparent_60%)]",
+              "h-20 w-20 opacity-80 bg-[radial-gradient(#FFA94D_40%,transparent_60%)]",
               borderClassName
             )}
           />
@@ -64,7 +64,7 @@ export function Button({
 
       <div
         className={cn(
-          "relative bg-slate-900/[0.8] border border-slate-800 backdrop-blur-xl text-white flex items-center justify-center w-full h-full text-sm antialiased transition-all duration-200 hover:bg-slate-800/[0.8]",
+          "glass-surface glass-surface-hover relative text-white flex items-center justify-center w-full h-full text-sm antialiased transition-all duration-200",
           className
         )}
         style={{ borderRadius: innerBorderRadius }}

@@ -1,3 +1,4 @@
+// Static portfolio content. Edit this file to update the site; there is no CMS/backend.
 export const navItems = [
   { name: "Home", link: "#home" },
   { name: "About", link: "#about" },
@@ -75,7 +76,7 @@ export const projects = [
     id: 1,
     title: "Orebi E-Commerce",
     des: "Orebi - Minimal eCommerce Figma Template - It is easy to use this design, you can adapt it for any kind of products. There are a lot of space for the information. This design is a great decision, if you want to create ecommerce market in the modern way.",
-    img: "https://imageshack.com/i/poUxTigap",
+    img: "/Orebi.webp",
     link: "https://orebi-one.vercel.app/",
     github: "https://github.com/shakhawat-bijoy/Orebi",
   },
@@ -83,7 +84,7 @@ export const projects = [
     id: 2,
     title: "Birds | My first NextJs App",
     des: "Bird | Design & Development Studio. Grow your business with Bird, a design and Development Studio.",
-    img: "https://imageshack.com/i/pog5z89Mp",
+    img: "/birds.webp",
     link: "https://bird-agency.vercel.app/",
     github: "https://github.com/shakhawat-bijoy/bird-agency",
   },
@@ -100,7 +101,7 @@ export const projects = [
     id: 4,
     title: "Community",
     des: "Community apps serve as digital hubs where individuals converge to connect, collaborate, and share knowledge. They foster a sense of belonging by providing platforms for diverse interests and discussions.",
-    img: "https://imageshack.com/i/pmjSHFMxp",
+    img: "/Community.webp",
     link: "https://community-chain.vercel.app/",
     github: "https://github.com/shakhawat-bijoy/Community",
   },
@@ -108,7 +109,7 @@ export const projects = [
     id: 5,
     title: "Animated Apple Iphone 3D Website",
     des: "Recreated the Apple iPhone 15 Pro website, combining GSAP animations and Three.js 3D effects..",
-    img: "https://imageshack.com/i/pn4VQvjep",
+    img: "/Apple.webp",
     link: "https://blue-apple-ten.vercel.app/",
     github: "https://github.com/shakhawat-bijoy/apple",
   },
@@ -116,7 +117,7 @@ export const projects = [
     id: 6,
     title: "Garicht Restaurants",
     des: "Gericht - Minimal Restaurants Figma Template - It is easy to use this design, you can adapt it for any kind of products. There are a lot of space for the information. This design is a great decision, if you want to create ecommerce market in the modern way.",
-    img: "https://imageshack.com/i/pnSp8JyDp",
+    img: "/gericht.webp",
     link: "https://smuct-web.vercel.app/",
     github: "https://github.com/shakhawat-bijoy/smuct-web",
   },
@@ -124,124 +125,21 @@ export const projects = [
     id: 7,
     title: "Hekto E-Commerce",
     des: "Hekto - Functional eCommerce Figma Template - It is easy to use this design, you can adapt it for any kind of products. There are a lot of space for the information. This design is a great decision, if you want to create ecommerce market in the modern way.",
-    img: "https://imageshack.com/i/pnVk8xhWp",
+    img: "/Hekto.webp",
     link: "https://hekto-blue.vercel.app/",
     github: "https://github.com/shakhawat-bijoy/Hektot",
   },
-  // {
-  //   id: 7,
-  //   title: "Project Management",
-  //   img: "https://ik.imagekit.io/abpj7jifz/Screenshot%202025-02-25%20095550.png?updatedAt=1740455811854",
-  //   link: "https://it-final-project.vercel.app/",
-  //   github: "https://github.com/shakhawat-bijoy/itProject",
-  // },
-
-  {
-    id: 8,
-    title: "Will Upload Soon",
-    des: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolores ab id ad nesciunt quo aut corporis modi? Voluptate, quos sunt dolorum facilis, id eum sequi placeat accusantium saepe eos laborum.",
-    img: "https://user-images.githubusercontent.com/74038190/225813708-98b745f2-7d22-48cf-9150-083f1b00d6c9.gif",
-    link: "",
-    github: "",
-  },
 ];
 
-export const testimonials = [
-  {
-    quote:
-      "Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-    name: "Michael Johnson",
-    title: "Director of AlphaStream Technologies",
-  },
-  {
-    quote:
-      "Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-    name: "Michael Johnson",
-    title: "Director of AlphaStream Technologies",
-  },
-  {
-    quote:
-      "Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-    name: "Michael Johnson",
-    title: "Director of AlphaStream Technologies",
-  },
-  {
-    quote:
-      "Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-    name: "Michael Johnson",
-    title: "Director of AlphaStream Technologies",
-  },
-  {
-    quote:
-      "Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
-    name: "Michael Johnson",
-    title: "Director of AlphaStream Technologies",
-  },
-];
-
-export const companies = [
-  {
-    id: 1,
-    name: "cloudinary",
-    img: "/cloud.svg",
-    nameImg: "/cloudName.svg",
-  },
-  {
-    id: 2,
-    name: "appwrite",
-    img: "/app.svg",
-    nameImg: "/appName.svg",
-  },
-  {
-    id: 3,
-    name: "HOSTINGER",
-    img: "/host.svg",
-    nameImg: "/hostName.svg",
-  },
-  {
-    id: 4,
-    name: "stream",
-    img: "/s.svg",
-    nameImg: "/streamName.svg",
-  },
-  {
-    id: 5,
-    name: "docker.",
-    img: "/dock.svg",
-    nameImg: "/dockerName.svg",
-  },
-];
 
 export const workExperience = [
-  // {
-  //   id: 1,
-  //   title: "Buy High", //"Frontend Engineer Intern",
-  //   desc: "This will be my dream project, I will build it later.",
-  //   className: "md:col-span-2",
-  //   thumbnail: "https://i.ibb.co.com/Rvcxs1t/buyhigh.webp",
-  // },
-
-  // {
-  //   id: 2,
-  //   title: "Intern Developer",
-  //   desc: "Assisted in the development of a web-based platform using React.js, enhancing interactivity.",
-  //   className: "md:col-span-2", // change to md:col-span-2
-  //   thumbnail: "https://imageshack.com/i/pmVQuXq5p",
-  // },
   {
     id: 3,
     title: "Developer",
     desc: "A C++ console-based online voting system enabling user registration, voting, election winner display, and an admin panel for management.",
     className: "md:col-span-2", // change to md:col-span-2
-    thumbnail: "https://imageshack.com/i/poh5LSG9j",
+    thumbnail: "/evm.webp",
   },
-  // {
-  //   id: 4,
-  //   title: "Lead Frontend Developer",
-  //   desc: "Developed and maintained user-facing features using modern frontend technologies.",
-  //   className: "md:col-span-2",
-  //   thumbnail: "/exp4.svg",
-  // },
 ];
 
 export const socialMedia = [
@@ -271,3 +169,37 @@ export const socialMedia = [
     link: "tel:+8801704446708",
   },
 ];
+
+export const hero = {
+  eyebrow: "Dynamic Web Magic with React.js",
+  title: "Transforming Concepts into Seamless User Experiences",
+  subtitle: "Hi! I'm Shakhawat Bijoy, a React.JS FrontEnd Developer.",
+  resumeUrl: "/shakhawat-bijoy.pdf",
+};
+
+export const footer = {
+  heading: "Ready to take your digital presence to the next level?",
+  description:
+    "Reach out to me today and let's discuss how I can help you achieve your goals.",
+  email: "shakhawatbijoy1@gmail.com",
+};
+
+export type PortfolioContent = {
+  navItems: typeof navItems;
+  gridItems: typeof gridItems;
+  projects: typeof projects;
+  workExperience: typeof workExperience;
+  socialMedia: typeof socialMedia;
+  hero: typeof hero;
+  footer: typeof footer;
+};
+
+export const portfolioContent: PortfolioContent = {
+  navItems,
+  gridItems,
+  projects,
+  workExperience,
+  socialMedia,
+  hero,
+  footer,
+};

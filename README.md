@@ -1,8 +1,39 @@
+## Portfolio (static content, no backend)
+
+This is a fully static Next.js portfolio. All content — navigation, hero,
+about grid, projects, work experience, social links and footer — lives in
+[`data/index.ts`](data/index.ts) as typed exports (`navItems`, `gridItems`,
+`projects`, `workExperience`, `socialMedia`, `hero`, `footer`, combined as
+`portfolioContent`). To update the site, edit that file and redeploy.
+
+There is **no backend, database, admin panel, or environment variables** to
+configure.
+
+```bash
+npm install
+npm run dev     # local development at http://localhost:3000
+npm run build   # production build
+npm start       # serve the production build
+```
+
 ### Vercel deployment
 
-1. Push this repository to GitHub. `.env.local`, `.next`, and `node_modules` are ignored by Git.
-2. Import the repository into Vercel. The detected framework should be Next.js, with the default build command `npm run build`.
-3. Deploy the portfolio with no backend environment variables required.
+1. Push this repository to GitHub (`.env*`, `.next` and `node_modules` are
+   gitignored).
+2. Import the repository into Vercel. The detected framework should be
+   Next.js, with the default build command `npm run build`.
+3. Deploy — **no environment variables are needed**.
+
+> **⚠️ Before deploying this version:** the previous version of this site
+> served content from a MongoDB-backed CMS, so the live site may contain
+> content edits that exist only in that database and not in
+> `data/index.ts`. Check the live site (and the old `/admin` editor, while
+> it is still deployed) and copy any such edits into `data/index.ts`
+> **before** deploying, otherwise they will be lost from the site. The
+> database itself is left untouched by this change; once the static
+> version is live and verified, the old Atlas database and the Vercel
+> environment variables (`MONGODB_URI`, `MONGODB_DB`, `ADMIN_PASSWORD`)
+> can be deleted.
 
 <div align="center">
   <h1>✨ Shakhawat Bijoy Portfolio ✨</h1>
@@ -98,7 +129,7 @@ yarn dev
 | **Animation**   | ![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)     |
 | **3D Graphics** | ![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white)             |
 | **UI Library**  | ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)                      |
-| **Icons**       | ![Lucide](https://img.shields.io/badge/Lucide-F56565?style=for-the-badge)                                               |
+| **Icons**       | ![React Icons](https://img.shields.io/badge/React_Icons-E91E63?style=for-the-badge)                                              |
 
 </div>
 
@@ -110,7 +141,6 @@ yarn dev
 - `tailwindcss` - Utility-first CSS framework
 - `framer-motion` - Animation library
 - `three` & `@react-three/fiber` - 3D graphics
-- `styled-components` - CSS-in-JS styling
 - `react-lottie` - Lottie animation player
 - `clsx` & `tailwind-merge` - Utility functions
 
@@ -176,9 +206,10 @@ Edit `data/index.ts` to customize:
 export const navItems = [...]        // Navigation menu items
 export const gridItems = [...]       // About section content
 export const projects = [...]        // Your projects
-export const testimonials = [...]    // Client testimonials
+export const hero = {...}            // Hero eyebrow/title/subtitle/resume
 export const workExperience = [...]  // Career timeline
 export const socialMedia = [...]     // Social links
+export const footer = {...}          // Footer heading/description/email
 ```
 
 ### 🎨 Styling Customization
@@ -206,7 +237,7 @@ extend: {
 
 - Each component in `components/` can be individually styled
 - Use Tailwind utility classes for quick adjustments
-- Custom styled-components for complex styling
+- Tailwind utility classes in each component
 
 ### 🧩 Adding New Sections
 

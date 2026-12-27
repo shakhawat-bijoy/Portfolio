@@ -1,91 +1,41 @@
-"use client";
-import { Suspense, lazy, useState, useEffect } from "react";
-import {
-  defaultContent,
-  type PortfolioContent,
-} from "@/lib/content";
+import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 
+import { portfolioContent } from "@/data";
 import { FloatingNav } from "@/components/ui/FloatingNavbar";
-import {
-  HeroSkeleton,
-  GridSkeleton,
-  ProjectsSkeleton,
-  ExperienceSkeleton,
-  ApproachSkeleton,
-  FooterSkeleton
-} from "@/components/LoadingSkeleton";
+import Hero from "@/components/Hero";
+import Grid from "@/components/Grid";
+import RecentProjects from "@/components/RecentProjects";
+import Experience from "@/components/Experience";
+import Footer from "@/components/Footer";
+import { ApproachSkeleton } from "@/components/LoadingSkeleton";
 
-// Lazy load all components
-const LazyHero = lazy(() => import("@/components/Hero"));
-const LazyGrid = lazy(() => import("@/components/Grid"));
-const LazyRecentProjects = lazy(() => import("@/components/RecentProjects"));
-const LazyExperience = lazy(() => import("@/components/Experience"));
-const LazyApproach = lazy(() => import("@/components/Approach"));
-const LazyFooter = lazy(() => import("@/components/Footer"));
+// Code-split the heavy canvas section; it still server-renders (no ssr: false).
+const Approach = dynamic(() => import("@/components/Approach"), {
+  loading: () => <ApproachSkeleton />,
+});
 
-// Client-only wrapper to prevent SSR issues
-const ClientOnly = ({
-  children,
-  fallback,
-}: {
-  children: React.ReactNode;
-  fallback?: React.ReactNode;
-}) => {
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  if (!isClient) {
-    return <>{fallback}</>;
-  }
-
-  return <>{children}</>;
+export const metadata: Metadata = {
+  title: "Shakhawat Bijoy | React.js Front-End Developer",
+  description:
+    "Portfolio of Shakhawat Bijoy, a React.js front-end developer building seamless, animated user experiences with Next.js, TypeScript and Three.js.",
+  alternates: { canonical: "/" },
 };
 
-// Main content component that loads all components together
-const MainContent = ({ content }: { content: PortfolioContent }) => {
+export default function Home() {
+  const content = portfolioContent;
+
   return (
-    <main className="relative bg-black-100 flex justify-center items-center flex-col overflow-hidden mx-auto sm:px-10 px-5">
+    <main className="relative bg-transparent flex justify-center items-center flex-col overflow-hidden mx-auto sm:px-10 px-5">
       <div className="max-w-7xl w-full">
-        {/* FloatingNav loaded immediately for better UX */}
         <FloatingNav navItems={content.navItems} />
-
-        <Suspense fallback={<HeroSkeleton />}>
-          <LazyHero hero={content.hero} />
-        </Suspense>
-
-        <Suspense fallback={<GridSkeleton />}>
-          <LazyGrid items={content.gridItems} />
-        </Suspense>
-
-        <Suspense fallback={<ProjectsSkeleton />}>
-          <LazyRecentProjects projects={content.projects} />
-        </Suspense>
-
-        <Suspense fallback={<ExperienceSkeleton />}>
-          <LazyExperience workExperience={content.workExperience} />
-        </Suspense>
-
-        <Suspense fallback={<ApproachSkeleton />}>
-          <LazyApproach />
-        </Suspense>
-
-        <Suspense fallback={<FooterSkeleton />}>
-          <LazyFooter socialMedia={content.socialMedia} footer={content.footer} />
-        </Suspense>
+        <Hero hero={content.hero} />
+        <Grid items={content.gridItems} />
+        <RecentProjects projects={content.projects} />
+        <Experience workExperience={content.workExperience} />
+        <Approach />
+        <Footer socialMedia={content.socialMedia} footer={content.footer} />
       </div>
     </main>
   );
-};
-
-const Home = () => {
-  return (
-    <ClientOnly>
-      <MainContent content={defaultContent} />
-    </ClientOnly>
-  );
-};
-
-export default Home;
+}

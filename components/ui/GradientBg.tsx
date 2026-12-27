@@ -3,14 +3,14 @@ import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
 
 export const BackgroundGradientAnimation = ({
-  gradientBackgroundStart = "rgb(108, 0, 162)",
-  gradientBackgroundEnd = "rgb(0, 17, 82)",
-  firstColor = "18, 113, 255",
-  secondColor = "221, 74, 255",
-  thirdColor = "100, 220, 255",
-  fourthColor = "200, 50, 50",
-  fifthColor = "180, 180, 50",
-  pointerColor = "140, 100, 255",
+  gradientBackgroundStart = "rgb(72, 12, 8)",
+  gradientBackgroundEnd = "rgb(25, 5, 4)",
+  firstColor = "255, 106, 0",
+  secondColor = "220, 48, 12",
+  thirdColor = "255, 176, 75",
+  fourthColor = "150, 35, 10",
+  fifthColor = "210, 95, 20",
+  pointerColor = "255, 145, 55",
   size = "80%",
   blendingValue = "hard-light",
   children,
@@ -56,7 +56,33 @@ export const BackgroundGradientAnimation = ({
     document.body.style.setProperty("--pointer-color", pointerColor);
     document.body.style.setProperty("--size", size);
     document.body.style.setProperty("--blending-value", blendingValue);
-  }, []);
+
+    return () => {
+      [
+        "--gradient-background-start",
+        "--gradient-background-end",
+        "--first-color",
+        "--second-color",
+        "--third-color",
+        "--fourth-color",
+        "--fifth-color",
+        "--pointer-color",
+        "--size",
+        "--blending-value",
+      ].forEach((property) => document.body.style.removeProperty(property));
+    };
+  }, [
+    gradientBackgroundStart,
+    gradientBackgroundEnd,
+    firstColor,
+    secondColor,
+    thirdColor,
+    fourthColor,
+    fifthColor,
+    pointerColor,
+    size,
+    blendingValue,
+  ]);
 
   useEffect(() => {
     function move() {

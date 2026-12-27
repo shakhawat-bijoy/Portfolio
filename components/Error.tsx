@@ -2,9 +2,11 @@ import React from "react";
 
 const ErrorPage = () => {
   return (
-    <div className="w-full min-h-screen flex flex-col items-center justify-center bg-black-100 px-4">
+    <main className="w-full min-h-screen flex flex-col items-center justify-center bg-black-100 px-4">
       <svg
-        className="w-1/2 md:w-1/3 lg:w-1/4 text-purple-500"
+        aria-hidden="true"
+        focusable="false"
+        className="error-illustration w-1/2 md:w-1/3 lg:w-1/4 text-purple"
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 860.13137 571.14799"
       >
@@ -24,18 +26,20 @@ const ErrorPage = () => {
       </svg>
 
       <div className="flex flex-col items-center justify-center mt-8">
-        <p className="text-3xl md:text-4xl lg:text-5xl text-white font-bold mt-12">
+        <h1 className="text-3xl md:text-4xl lg:text-5xl text-white font-bold mt-12">
           Page Not Found
-        </p>
+        </h1>
         <p className="md:text-lg lg:text-xl text-gray-400 mt-8 text-center max-w-md">
           Sorry, the page you are looking for could not be found.
         </p>
         <a
           href="/"
-          className="flex items-center space-x-2 bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 mt-12 rounded-lg transition duration-300 shadow-lg hover:shadow-purple-500/50"
+          className="glass-surface glass-surface-hover flex items-center space-x-2 text-[#FFE2C2] px-6 py-3 mt-12 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black-100"
           title="Return Home"
         >
           <svg
+            aria-hidden="true"
+            focusable="false"
             xmlns="http://www.w3.org/2000/svg"
             className="h-5 w-5"
             viewBox="0 0 20 20"
@@ -50,7 +54,7 @@ const ErrorPage = () => {
           <span>Return Home</span>
         </a>
       </div>
-    </div>
+    </main>
   );
 };
 

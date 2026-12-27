@@ -5,23 +5,24 @@ import dynamic from "next/dynamic";
 
 const World = dynamic(() => import("./Globe").then((m) => m.World), {
   ssr: false,
+  loading: () => <div aria-hidden="true" className="h-full w-full" />,
 });
 
 const GridGlobe = () => {
   const globeConfig = {
     pointSize: 4,
-    globeColor: "#062056",
+    globeColor: "#2A0B08",
     showAtmosphere: true,
-    atmosphereColor: "#FFFFFF",
+    atmosphereColor: "#FFB36B",
     atmosphereAltitude: 0.1,
-    emissive: "#062056",
+    emissive: "#5C170A",
     emissiveIntensity: 0.1,
     shininess: 0.9,
-    polygonColor: "rgba(255,255,255,0.7)",
-    ambientLight: "#38bdf8",
-    directionalLeftLight: "#ffffff",
-    directionalTopLight: "#ffffff",
-    pointLight: "#ffffff",
+    polygonColor: "rgba(255,230,200,0.72)",
+    ambientLight: "#C2410C",
+    directionalLeftLight: "#FFE2C2",
+    directionalTopLight: "#FFF2DE",
+    pointLight: "#FFB36B",
     arcTime: 1000,
     arcLength: 0.9,
     rings: 1,
@@ -30,7 +31,7 @@ const GridGlobe = () => {
     autoRotate: true,
     autoRotateSpeed: 0.5,
   };
-  const colors = ["#06b6d4", "#3b82f6", "#6366f1"];
+  const colors = ["#FF6A00", "#FFA94D", "#C81E1E"];
   const sampleArcs = [
     {
       order: 1,
@@ -39,7 +40,7 @@ const GridGlobe = () => {
       endLat: -22.9068,
       endLng: -43.1729,
       arcAlt: 0.1,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 1,
@@ -48,7 +49,7 @@ const GridGlobe = () => {
       endLat: 3.139,
       endLng: 101.6869,
       arcAlt: 0.2,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 1,
@@ -57,7 +58,7 @@ const GridGlobe = () => {
       endLat: -1.303396,
       endLng: 36.852443,
       arcAlt: 0.5,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 2,
@@ -66,7 +67,7 @@ const GridGlobe = () => {
       endLat: 35.6762,
       endLng: 139.6503,
       arcAlt: 0.2,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 2,
@@ -75,7 +76,7 @@ const GridGlobe = () => {
       endLat: 3.139,
       endLng: 101.6869,
       arcAlt: 0.3,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 2,
@@ -84,7 +85,7 @@ const GridGlobe = () => {
       endLat: 36.162809,
       endLng: -115.119411,
       arcAlt: 0.3,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 3,
@@ -93,7 +94,7 @@ const GridGlobe = () => {
       endLat: 22.3193,
       endLng: 114.1694,
       arcAlt: 0.3,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 3,
@@ -102,7 +103,7 @@ const GridGlobe = () => {
       endLat: 40.7128,
       endLng: -74.006,
       arcAlt: 0.3,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 3,
@@ -111,7 +112,7 @@ const GridGlobe = () => {
       endLat: 51.5072,
       endLng: -0.1276,
       arcAlt: 0.3,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 4,
@@ -120,7 +121,7 @@ const GridGlobe = () => {
       endLat: -15.595412,
       endLng: -56.05918,
       arcAlt: 0.5,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 4,
@@ -129,7 +130,7 @@ const GridGlobe = () => {
       endLat: 22.3193,
       endLng: 114.1694,
       arcAlt: 0.7,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 4,
@@ -138,7 +139,7 @@ const GridGlobe = () => {
       endLat: 48.8566,
       endLng: -2.3522,
       arcAlt: 0.1,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 5,
@@ -147,7 +148,7 @@ const GridGlobe = () => {
       endLat: 51.5072,
       endLng: -0.1276,
       arcAlt: 0.3,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 5,
@@ -156,7 +157,7 @@ const GridGlobe = () => {
       endLat: -33.8688,
       endLng: 151.2093,
       arcAlt: 0.2,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 5,
@@ -165,7 +166,7 @@ const GridGlobe = () => {
       endLat: 48.8566,
       endLng: -2.3522,
       arcAlt: 0.2,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 6,
@@ -174,7 +175,7 @@ const GridGlobe = () => {
       endLat: 1.094136,
       endLng: -63.34546,
       arcAlt: 0.7,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 6,
@@ -183,7 +184,7 @@ const GridGlobe = () => {
       endLat: 35.6762,
       endLng: 139.6503,
       arcAlt: 0.1,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 6,
@@ -192,7 +193,7 @@ const GridGlobe = () => {
       endLat: 51.5072,
       endLng: -0.1276,
       arcAlt: 0.3,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 7,
@@ -201,7 +202,7 @@ const GridGlobe = () => {
       endLat: -15.595412,
       endLng: -56.05918,
       arcAlt: 0.1,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 7,
@@ -210,7 +211,7 @@ const GridGlobe = () => {
       endLat: 52.52,
       endLng: 13.405,
       arcAlt: 0.1,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 7,
@@ -219,7 +220,7 @@ const GridGlobe = () => {
       endLat: 34.0522,
       endLng: -118.2437,
       arcAlt: 0.2,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 8,
@@ -228,7 +229,7 @@ const GridGlobe = () => {
       endLat: -33.936138,
       endLng: 18.436529,
       arcAlt: 0.2,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 8,
@@ -237,7 +238,7 @@ const GridGlobe = () => {
       endLat: 52.3676,
       endLng: 4.9041,
       arcAlt: 0.2,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 8,
@@ -246,7 +247,7 @@ const GridGlobe = () => {
       endLat: 40.7128,
       endLng: -74.006,
       arcAlt: 0.5,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 9,
@@ -255,7 +256,7 @@ const GridGlobe = () => {
       endLat: 34.0522,
       endLng: -118.2437,
       arcAlt: 0.2,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 9,
@@ -264,7 +265,7 @@ const GridGlobe = () => {
       endLat: -22.9068,
       endLng: -43.1729,
       arcAlt: 0.7,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 9,
@@ -273,7 +274,7 @@ const GridGlobe = () => {
       endLat: -34.6037,
       endLng: -58.3816,
       arcAlt: 0.5,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 10,
@@ -282,7 +283,7 @@ const GridGlobe = () => {
       endLat: 28.6139,
       endLng: 77.209,
       arcAlt: 0.7,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 10,
@@ -291,7 +292,7 @@ const GridGlobe = () => {
       endLat: 31.2304,
       endLng: 121.4737,
       arcAlt: 0.3,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 10,
@@ -300,7 +301,7 @@ const GridGlobe = () => {
       endLat: 52.3676,
       endLng: 4.9041,
       arcAlt: 0.3,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 11,
@@ -309,7 +310,7 @@ const GridGlobe = () => {
       endLat: 34.0522,
       endLng: -118.2437,
       arcAlt: 0.2,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 11,
@@ -318,7 +319,7 @@ const GridGlobe = () => {
       endLat: 31.2304,
       endLng: 121.4737,
       arcAlt: 0.2,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 11,
@@ -327,7 +328,7 @@ const GridGlobe = () => {
       endLat: 1.3521,
       endLng: 103.8198,
       arcAlt: 0.2,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 12,
@@ -336,7 +337,7 @@ const GridGlobe = () => {
       endLat: 37.7749,
       endLng: -122.4194,
       arcAlt: 0.1,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 12,
@@ -345,7 +346,7 @@ const GridGlobe = () => {
       endLat: 22.3193,
       endLng: 114.1694,
       arcAlt: 0.2,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 12,
@@ -354,7 +355,7 @@ const GridGlobe = () => {
       endLat: 34.0522,
       endLng: -118.2437,
       arcAlt: 0.3,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 13,
@@ -363,7 +364,7 @@ const GridGlobe = () => {
       endLat: 22.3193,
       endLng: 114.1694,
       arcAlt: 0.3,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 13,
@@ -372,7 +373,7 @@ const GridGlobe = () => {
       endLat: 35.6762,
       endLng: 139.6503,
       arcAlt: 0.3,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
     {
       order: 13,
@@ -381,7 +382,7 @@ const GridGlobe = () => {
       endLat: -34.6037,
       endLng: -58.3816,
       arcAlt: 0.1,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[0],
     },
     {
       order: 14,
@@ -390,7 +391,7 @@ const GridGlobe = () => {
       endLat: 21.395643,
       endLng: 39.883798,
       arcAlt: 0.3,
-      color: colors[Math.floor(Math.random() * (colors.length - 1))],
+      color: colors[1],
     },
   ];
 

@@ -4,7 +4,6 @@ import {
   Modal,
   ModalBody,
   ModalContent,
-  ModalFooter,
   ModalTrigger,
 } from "./animated-modal"; // Ensure animated-modal is correctly implemented
 import Image from "next/image";
@@ -37,29 +36,31 @@ export default function AboutMe() {
   return (
     <div className="pt-6 flex items-center justify-center">
       <Modal>
-        <ModalTrigger className="bg-black dark:bg-white dark:text-black text-white flex justify-center group/modal-btn">
+        <ModalTrigger className="flex justify-center group/modal-btn">
           <span className="group-hover/modal-btn:translate-x-40 text-center transition duration-500 text-sm md:text-base">
             Hi!🙋Click Here
           </span>
-          <div className="planeIcon -translate-x-40 group-hover/modal-btn:translate-x-0 flex items-center justify-center absolute inset-0 transition duration-500 text-white z-20">
+          <span aria-hidden="true" className="planeIcon -translate-x-40 group-hover/modal-btn:translate-x-0 flex items-center justify-center absolute inset-0 transition duration-500 text-white z-20">
             ✈️
-          </div>
+          </span>
         </ModalTrigger>
-        <ModalBody>
+        <ModalBody ariaLabel="About Shakhawat Bijoy">
           <ModalContent>
-            <h4 className="text-lg md:text-2xl text-neutral-600 dark:text-neutral-100 font-bold text-center mb-8">
+            <h3 className="text-lg md:text-2xl text-neutral-600 dark:text-neutral-100 font-bold text-center mb-8">
               A bit{" "}
-              <span className="px-1 py-0.5 rounded-md bg-gray-100 dark:bg-neutral-800 dark:border-neutral-700 border border-gray-200">
+              <span className="glass-surface rounded-md px-1 py-0.5">
                 about
               </span>{" "}
               me! ✈️
-            </h4>
+            </h3>
             <div className="flex justify-center items-center">
               {images.map((image, idx) => (
                 <motion.div
-                  key={"images" + idx}
+                  key={image.id}
                   style={{
-                    rotate: Math.random() * 20 - 10,
+                    // Deterministic tilt per photo (was random
+                    // in render, changing on every re-render).
+                    rotate: [-6, 4, -3, 7, -5][idx % 5],
                   }}
                   whileHover={{
                     scale: 1.1,
@@ -71,13 +72,14 @@ export default function AboutMe() {
                     rotate: 0,
                     zIndex: 100,
                   }}
-                  className="rounded-lg -mr-4 mt-4 p-0.5 bg-white dark:bg-neutral-800 dark:border-neutral-700 border border-neutral-100 flex-shrink-0 overflow-hidden"
+                  className="glass-surface rounded-lg -mr-4 mt-4 p-0.5 flex-shrink-0 overflow-hidden"
                 >
                   <Image
-                    src={image.img} // Correctly reference the image URL
-                    alt="images"
-                    width={800}
-                    height={800}
+                    src={image.img}
+                    alt={`Photo of Shakhawat Bijoy ${image.id}`}
+                    width={320}
+                    height={320}
+                    sizes="(min-width: 768px) 160px, 80px"
                     className="rounded-lg h-20 w-20 md:h-40 md:w-40 object-cover flex-shrink-0"
                   />
                 </motion.div>

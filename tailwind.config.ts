@@ -29,19 +29,19 @@ const config = {
       colors: {
         black: {
           DEFAULT: "#000",
-          100: "#000319",
-          200: "rgba(17, 25, 40, 0.75)",
+          100: "#120404",
+          200: "rgba(38, 12, 8, 0.78)",
           300: "rgba(255, 255, 255, 0.125)",
         },
         white: {
           DEFAULT: "#FFF",
-          100: "#BEC1DD",
-          200: "#C1C2D3",
+          100: "#F4D6BF",
+          200: "#FFE2C2",
         },
         blue: {
-          "100": "#E4ECFF",
+          "100": "#FFE2C2",
         },
-        purple: "#CBACF9",
+        purple: "#FFA94D",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

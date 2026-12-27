@@ -1,48 +1,56 @@
-import React, { useMemo } from "react";
-import { PortfolioContent } from "@/lib/content";
+"use client";
+
+import React from "react";
+import type { PortfolioContent } from "@/data";
 import { Button } from "./ui/MovingBorders";
 
-const Experience = ({ workExperience }: { workExperience: PortfolioContent["workExperience"] }) => {
-  // Memoize the gradient style to prevent recreation on every render
-  const gradientStyle = useMemo(() => ({
-    background: "rgb(4,7,29)",
-    backgroundColor: "linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
-    borderRadius: "calc(1.75rem * 0.96)",
-  }), []);
+const gradientStyle: React.CSSProperties = {
+  backgroundColor: "rgba(24,7,6,0.62)",
+  backgroundImage:
+    "linear-gradient(90deg, rgba(91,29,14,0.5) 0%, rgba(31,10,7,0.62) 100%)",
+  borderRadius: "calc(1.75rem * 0.96)",
+};
 
-  // Memoize the button class to prevent string concatenation on every render
-  const buttonClassName = useMemo(() =>
-    "flex-1 text-black dark:text-white border-neutral-200 dark:border-slate-800 pointer-events-none",
-    []
-  );
-
+const Experience = ({
+  workExperience,
+}: {
+  workExperience: PortfolioContent["workExperience"];
+}) => {
   return (
-    <div className="w-full md:py-20 py-10">
-      <h1 className="heading">
+    <section className="w-full md:py-20 py-10">
+      <h2 className="heading">
         My <span className="text-purple">work experience</span>
-      </h1>
+      </h2>
 
       <div className="w-full mt-12 grid lg:grid-cols-1 grid-cols-1 gap-10">
-        {workExperience.map((card) => (
+        {workExperience.map((card, index) => (
           <Button
             key={card.id}
-            duration={Math.floor(Math.random() * 10000) + 10000}
+            as="div"
+            // Deterministic duration (was random in render, which
+            // changed on every re-render).
+            duration={10000 + index * 2500}
             borderRadius="1.75rem"
             style={gradientStyle}
-            className={buttonClassName}
+            className="flex-1 text-black dark:text-white border-orange-900/30 dark:border-orange-900/40 pointer-events-none"
           >
             <div className="flex lg:flex-row flex-col lg:items-center p-3 py-6 md:p-5 lg:p-10 gap-2">
-              <img
-                src={card.thumbnail}
-                alt={card.thumbnail}
-                className="lg:w-32 md:w-20 w-16"
-                loading="lazy"
-                decoding="async"
-              />
+              {card.thumbnail?.trim() && (
+                // eslint-disable-next-line @next/next/no-img-element -- thumbnail hosts vary; explicit dimensions + lazy loading avoid layout shift
+                <img
+                  src={card.thumbnail}
+                  alt=""
+                  width={128}
+                  height={128}
+                  className="lg:w-32 md:w-20 w-16"
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
               <div className="lg:ms-5">
-                <h1 className="text-start text-xl md:text-2xl font-bold">
+                <h3 className="text-start text-xl md:text-2xl font-bold">
                   {card.title}
-                </h1>
+                </h3>
                 <p className="text-start text-white-100 mt-3 font-semibold">
                   {card.desc}
                 </p>
@@ -51,7 +59,7 @@ const Experience = ({ workExperience }: { workExperience: PortfolioContent["work
           </Button>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

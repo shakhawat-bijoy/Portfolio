@@ -76,11 +76,11 @@ export function Globe({ globeConfig, data }: WorldProps) {
 
   const defaultProps = {
     pointSize: 1,
-    atmosphereColor: "#ffffff",
+    atmosphereColor: "#FFB36B",
     showAtmosphere: true,
     atmosphereAltitude: 0.1,
-    polygonColor: "rgba(255,255,255,0.7)",
-    globeColor: "#1d072e",
+    polygonColor: "rgba(255,230,200,0.72)",
+    globeColor: "#2A0B08",
     emissive: "#000000",
     emissiveIntensity: 0.1,
     shininess: 0.9,
@@ -178,7 +178,8 @@ export function Globe({ globeConfig, data }: WorldProps) {
         return (e as { arcAlt: number }).arcAlt * 1;
       })
       .arcStroke((e) => {
-        return [0.32, 0.28, 0.3][Math.round(Math.random() * 2)];
+        // Deterministic stroke width per arc (was random).
+        return [0.32, 0.28, 0.3][((e as { order: number }).order || 0) % 3];
       })
       .arcDashLength(defaultProps.arcLength)
       .arcDashInitialGap((e) => (e as { order: number }).order * 1)
@@ -294,10 +295,19 @@ export function hexToRgb(hex: string) {
     : null;
 }
 
+let ringSeed = 42;
+
 export function genRandomNumbers(min: number, max: number, count: number) {
-  const arr = [];
-  while (arr.length < count) {
-    const r = Math.floor(Math.random() * (max - min)) + min;
+  // Seeded PRNG: varied ring selection between calls, but deterministic
+  // (no random churn / hydration surprises).
+  const arr: number[] = [];
+  const range = max - min;
+  if (range <= 0) return arr;
+  let seed = ringSeed;
+  ringSeed = (ringSeed * 9301 + 49297) % 233280;
+  while (arr.length < Math.min(count, range)) {
+    seed = (seed * 9301 + 49297) % 233280;
+    const r = min + Math.floor((seed / 233280) * range);
     if (arr.indexOf(r) === -1) arr.push(r);
   }
 

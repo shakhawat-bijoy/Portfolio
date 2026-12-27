@@ -242,7 +242,7 @@ const ShaderMaterial = ({
           };
           break;
         default:
-          console.error(`Invalid uniform type for '${uniformName}'.`);
+          // Unknown uniform type: skip it rather than crashing the canvas.
           break;
       }
     }
@@ -279,7 +279,16 @@ const ShaderMaterial = ({
     });
 
     return materialObject;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size.width, size.height, source]);
+
+  // Dispose the GPU program when replaced or unmounted (hover mounts and
+  // unmounts this canvas repeatedly in Approach).
+  React.useEffect(() => {
+    return () => {
+      material.dispose();
+    };
+  }, [material]);
 
   return (
     <mesh ref={ref as any}>

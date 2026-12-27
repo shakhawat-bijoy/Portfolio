@@ -4,7 +4,6 @@ import {
   Modal,
   ModalBody,
   ModalContent,
-  ModalFooter,
   ModalTrigger,
 } from "./animated-modal"; // Ensure animated-modal is correctly implemented
 import Image from "next/image";
@@ -21,30 +20,30 @@ export default function Certificate() {
   return (
     <div className="pt-6 flex items-center justify-center">
       <Modal>
-        <ModalTrigger className="bg-black dark:bg-white dark:text-black text-white flex justify-center group/modal-btn">
+        <ModalTrigger className="flex justify-center group/modal-btn">
           <span className="group-hover/modal-btn:translate-x-40 text-center transition duration-500 text-sm md:text-base">
             Certificate 📃
           </span>
-          <div className="planeIcon -translate-x-40 group-hover/modal-btn:translate-x-0 flex items-center justify-center absolute inset-0 transition duration-500 text-white z-20">
+          <span aria-hidden="true" className="planeIcon -translate-x-40 group-hover/modal-btn:translate-x-0 flex items-center justify-center absolute inset-0 transition duration-500 text-white z-20">
             🧑‍🎓👨‍🎓
-          </div>
+          </span>
         </ModalTrigger>
-        <ModalBody>
+        <ModalBody ariaLabel="Frontend Web Development with React certificate">
           <ModalContent>
-            <h4 className="text-lg md:text-2xl text-neutral-600 dark:text-neutral-100 font-bold text-center mb-8">
+            <h3 className="text-lg md:text-2xl text-neutral-600 dark:text-neutral-100 font-bold text-center mb-8">
               Frontend {" "}
-              <span className="px-1 py-0.5 rounded-md bg-gray-100 dark:bg-neutral-800 dark:border-neutral-700 border border-gray-200">
+              <span className="glass-surface rounded-md px-1 py-0.5">
                Web
               </span>{" "}
               Development With{" "}
-              <span className="px-1 py-0.5 rounded-md bg-gray-100 dark:bg-neutral-800 dark:border-neutral-700 border border-gray-200">
+              <span className="glass-surface rounded-md px-1 py-0.5">
                 React
               </span>{" "}
-            </h4>
+            </h3>
             <div className="flex justify-center items-center">
               {images.map((image, idx) => (
                 <motion.div
-                  key={"images" + idx}
+                  key={image.id}
                   whileHover={{
                     scale: 1.1,
                     rotate: 0,
@@ -55,19 +54,20 @@ export default function Certificate() {
                     rotate: 0,
                     zIndex: 100,
                   }}
-                  className="rounded-lg mt-4 p-0.5 bg-white dark:bg-neutral-800 dark:border-neutral-700 border border-neutral-100 flex-shrink-0 overflow-hidden"
+                  className="glass-surface rounded-lg mt-4 p-0.5 flex-shrink-0 overflow-hidden"
                 >
                   <Image
                     src={image.img} // Correctly reference the image URL
-                    alt="certificate"
+                    alt="Certificate for Frontend Web Development with React"
                     width={700}
                     height={800}
+                    sizes="(min-width: 768px) 512px, 100vw"
                     className="rounded-lg w-full md:w-[32rem] h-72 md:h-[32rem] object-contain"
                   />
                 </motion.div>
               ))}
             </div>
-            <div className="py-6 flex flex-wrap gap-x-2 gap-y-6 items-start justify-start max-w-full mx-auto">
+            <ul className="py-6 flex flex-wrap gap-x-2 gap-y-6 items-start justify-start max-w-full mx-auto">
               <li>
                 Front-end{" "}
                 <span className="font-bold text-purple">
@@ -89,7 +89,7 @@ export default function Certificate() {
                 </span>
                 , continuously enhancing skills to provide innovative solutions
               </li>
-            </div>
+            </ul>
           </ModalContent>
         </ModalBody>
       </Modal>

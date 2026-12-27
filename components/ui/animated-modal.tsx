@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import React, {
   ReactNode,
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useRef,
@@ -13,15 +14,18 @@ import React, {
 interface ModalContextType {
   open: boolean;
   setOpen: (open: boolean) => void;
+  /** Element that opened the modal, so focus can return to it on close. */
+  triggerRef: React.MutableRefObject<HTMLElement | null>;
 }
 
 const ModalContext = createContext<ModalContextType | undefined>(undefined);
 
 export const ModalProvider = ({ children }: { children: ReactNode }) => {
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLElement | null>(null);
 
   return (
-    <ModalContext.Provider value={{ open, setOpen }}>
+    <ModalContext.Provider value={{ open, setOpen, triggerRef }}>
       {children}
     </ModalContext.Provider>
   );
@@ -46,14 +50,19 @@ export const ModalTrigger = ({
   children: ReactNode;
   className?: string;
 }) => {
-  const { setOpen } = useModal();
+  const { setOpen, triggerRef } = useModal();
   return (
     <button
+      type="button"
+      aria-haspopup="dialog"
       className={cn(
-        "px-4 py-2 rounded-md text-black dark:text-white text-center relative overflow-hidden",
+        "glass-surface glass-surface-hover px-4 py-2 rounded-md text-[#FFE2C2] text-center relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple",
         className
       )}
-      onClick={() => setOpen(true)}
+      onClick={(event) => {
+        triggerRef.current = event.currentTarget;
+        setOpen(true);
+      }}
     >
       {children}
     </button>
@@ -63,23 +72,50 @@ export const ModalTrigger = ({
 export const ModalBody = ({
   children,
   className,
+  ariaLabel = "Dialog",
 }: {
   children: ReactNode;
   className?: string;
+  ariaLabel?: string;
 }) => {
-  const { open } = useModal();
+  const { open, setOpen, triggerRef } = useModal();
+  const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-  }, [open]);
+    if (!open) return;
 
-  const modalRef = useRef(null);
-  const { setOpen } = useModal();
-  useOutsideClick(modalRef, () => setOpen(false));
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const previouslyFocused =
+      triggerRef.current ??
+      (document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null);
+
+    // Move focus into the dialog (to its close button) on open.
+    modalRef.current
+      ?.querySelector<HTMLElement>("[data-modal-close]")
+      ?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      // Runs on close and on unmount: always release the scroll lock,
+      // remove the listener, and return focus to the trigger.
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      previouslyFocused?.focus();
+    };
+  }, [open, setOpen, triggerRef]);
+
+  const handleOutsideClick = useCallback(() => setOpen(false), [setOpen]);
+  useOutsideClick(modalRef, handleOutsideClick);
 
   return (
     <AnimatePresence>
@@ -102,8 +138,11 @@ export const ModalBody = ({
 
           <motion.div
             ref={modalRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={ariaLabel}
             className={cn(
-              "relative z-50 flex w-[46rem] max-w-[calc(100vw-2rem)] max-h-[calc(100vh-2rem)] flex-col overflow-y-auto overflow-x-hidden rounded-2xl border border-transparent bg-white dark:bg-neutral-950 dark:border-neutral-800",
+              "glass-surface relative z-50 flex w-[46rem] max-w-[calc(100vw-2rem)] max-h-[calc(100vh-2rem)] flex-col overflow-y-auto overflow-x-hidden rounded-2xl",
               className
             )}
             initial={{
@@ -162,7 +201,7 @@ export const ModalFooter = ({
   return (
     <div
       className={cn(
-        "flex justify-end p-4 bg-gray-100 dark:bg-neutral-900",
+        "glass-surface flex justify-end p-4",
         className
       )}
     >
@@ -185,7 +224,8 @@ const Overlay = ({ className }: { className?: string }) => {
         opacity: 0,
         backdropFilter: "blur(0px)",
       }}
-      className={`fixed inset-0 h-full w-full bg-black bg-opacity-50 z-50 ${className}`}
+      aria-hidden="true"
+      className={`fixed inset-0 h-full w-full bg-[#120404]/65 z-50 ${className}`}
     ></motion.div>
   );
 };
@@ -194,10 +234,14 @@ const CloseIcon = () => {
   const { setOpen } = useModal();
   return (
     <button
+      type="button"
+      aria-label="Close"
+      data-modal-close
       onClick={() => setOpen(false)}
-      className="absolute top-4 right-4 group"
+      className="absolute top-4 right-4 group rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple"
     >
       <svg
+        aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
         width="24"
         height="24"
@@ -221,12 +265,15 @@ const CloseIcon = () => {
 // Add it in a separate file, I've added here for simplicity
 export const useOutsideClick = (
   ref: React.RefObject<HTMLDivElement>,
-  callback: Function
+  callback: (event: MouseEvent | TouchEvent) => void
 ) => {
   useEffect(() => {
-    const listener = (event: any) => {
+    const listener = (event: MouseEvent | TouchEvent) => {
       // DO NOTHING if the element being clicked is the target element or their children
-      if (!ref.current || ref.current.contains(event.target)) {
+      if (
+        !ref.current ||
+        (event.target instanceof Node && ref.current.contains(event.target))
+      ) {
         return;
       }
       callback(event);

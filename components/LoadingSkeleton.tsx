@@ -4,10 +4,7 @@ import React from "react";
 const SkeletonBox = ({ className = "" }: { className?: string }) => (
     <div
         className={`
-      relative overflow-hidden rounded-xl
-      bg-white/5 backdrop-blur-md
-      border border-white/10
-      shadow-[0_8px_32px_0_rgba(31,38,135,0.37)]
+      glass-surface relative overflow-hidden rounded-xl
       ${className}
     `}
     >
@@ -20,7 +17,7 @@ const SkeletonText = ({ className = "" }: { className?: string }) => (
     <div
         className={`
       relative overflow-hidden rounded-lg h-4
-      bg-white/10 backdrop-blur-sm
+      bg-white/5 backdrop-blur-sm
       border border-white/10
       ${className}
     `}
@@ -33,11 +30,7 @@ const SkeletonText = ({ className = "" }: { className?: string }) => (
 const GlassCard = ({ className = "", children }: { className?: string; children?: React.ReactNode }) => (
     <div
         className={`
-      relative overflow-hidden rounded-2xl
-      bg-gradient-to-br from-white/10 to-white/5
-      backdrop-blur-xl
-      border border-white/20
-      shadow-[0_8px_32px_0_rgba(31,38,135,0.37)]
+      glass-surface relative overflow-hidden rounded-2xl
       ${className}
     `}
     >
@@ -235,8 +228,8 @@ export const FooterSkeleton = () => (
 
 // Combined Page Skeleton
 export const PageSkeleton = () => (
-    <div className="relative bg-black-100 flex justify-center items-center flex-col overflow-hidden mx-auto sm:px-10 px-5">
-        <div className="max-w-7xl w-full">
+    <div role="status" aria-label="Loading" className="relative bg-black-100/70 flex justify-center items-center flex-col overflow-hidden mx-auto sm:px-10 px-5">
+        <div aria-hidden="true" className="max-w-7xl w-full">
             <HeroSkeleton />
             <GridSkeleton />
             <ProjectsSkeleton />
