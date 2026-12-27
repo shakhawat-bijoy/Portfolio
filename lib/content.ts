@@ -7,7 +7,6 @@ import {
   testimonials,
   workExperience,
 } from "@/data";
-import { getDatabase } from "@/lib/mongodb";
 
 export type PortfolioContent = {
   navItems: typeof navItems;
@@ -29,7 +28,6 @@ export type PortfolioContent = {
     email: string;
   };
 };
-
 export const defaultContent: PortfolioContent = {
   navItems,
   gridItems,
@@ -51,39 +49,3 @@ export const defaultContent: PortfolioContent = {
     email: "shakhawatbijoy1@gmail.com",
   },
 };
-
-const collection = "portfolio_content";
-
-export async function getPortfolioContent(): Promise<PortfolioContent> {
-  const database = await getDatabase();
-  if (!database) return defaultContent;
-
-  const stored = await database
-    .collection<PortfolioContent>(collection)
-    .findOne({ key: "main" });
-  return stored
-    ? ({
-        ...defaultContent,
-        ...stored,
-        _id: undefined,
-        key: undefined,
-      } as PortfolioContent)
-    : defaultContent;
-}
-
-export async function savePortfolioContent(content: PortfolioContent) {
-  const database = await getDatabase();
-  if (!database)
-    throw new Error(
-      "MongoDB is not configured. Add MONGODB_URI to .env.local.",
-    );
-
-  await database
-    .collection(collection)
-    .replaceOne(
-      { key: "main" },
-      { key: "main", ...content, updatedAt: new Date() },
-      { upsert: true },
-    );
-  return content;
-}

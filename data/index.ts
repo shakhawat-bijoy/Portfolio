@@ -131,7 +131,6 @@ export const projects = [
   // {
   //   id: 7,
   //   title: "Project Management",
-  //   des: "Project Management System is a web-based application developed using React.js, Node.js, and MongoDB. It is designed to help teams manage their projects, tasks, and deadlines efficiently.",
   //   img: "https://ik.imagekit.io/abpj7jifz/Screenshot%202025-02-25%20095550.png?updatedAt=1740455811854",
   //   link: "https://it-final-project.vercel.app/",
   //   github: "https://github.com/shakhawat-bijoy/itProject",
