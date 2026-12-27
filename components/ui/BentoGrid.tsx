@@ -33,12 +33,12 @@ export const BentoGrid = memo(({
 
 BentoGrid.displayName = "BentoGrid";
 
-const TechStackList = memo(({ 
-  leftLists, 
-  rightLists 
-}: { 
-  leftLists: string[]; 
-  rightLists: string[]; 
+const TechStackList = memo(({
+  leftLists,
+  rightLists
+}: {
+  leftLists: string[];
+  rightLists: string[];
 }) => (
   <div className="flex gap-1 lg:gap-5 w-fit absolute -right-3 lg:-right-2">
     {/* tech stack lists */}
@@ -152,7 +152,7 @@ export const BentoGridItem = memo(({
             <img
               src={img}
               alt={img}
-              className={cn(imgClassName, "object-cover object-top")}
+              className={cn(imgClassName, "object-cover object-[center_65%]")}
               loading="lazy"
             />
           )}
