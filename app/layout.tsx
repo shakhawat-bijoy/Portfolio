@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
-// Next.js processes global CSS imports; TypeScript may not resolve this side-effect import.
-// @ts-expect-error CSS imports are handled by Next.js at runtime.
 import "./globals.css";
 import { ThemeProvider } from "./provider";
 import dynamic from "next/dynamic";
